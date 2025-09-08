@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Vulnerability Scanner</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+  <!-- jsPDF and html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <header class="text-center my-5">
+      <h1 class="display-4 font-weight-bold">Web Vulnerability Scanner</h1>
+      <p class="lead text-muted">Scan web applications for vulnerabilities and ensure security with ease.</p>
+    </header>
+
+    <!-- Scan Form Section -->
+    <div class="card shadow-lg mb-5 p-4">
+      <h2 class="text-center mb-4">Start a New Scan</h2>
+      <form id="scanForm">
+        <div class="form-group">
+          <label for="targetUrl">Target URL</label>
+          <input type="url" id="targetUrl" name="targetUrl" class="form-control" placeholder="https://example.com" required>
+          <small class="form-text text-muted">Enter the URL of the website you want to scan.</small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Start Scan</button>
+      </form>
+
+      <!-- Status -->
+      <div id="statusContainer" class="text-center mt-4">
+        <p id="status" class="text-muted">Enter a URL to begin scanning.</p>
+        <div id="loading" class="d-none">Scanning... <i class="fas fa-spinner fa-pulse"></i></div>
+      </div>
+
+      <!-- Progress Bars -->
+      <div id="progress" class="mt-3" style="display: none;">
+        <p>Spider Progress: <span id="spiderProgress">0%</span></p>
+        <div class="progress mb-3">
+          <div id="spiderProgressBar" class="progress-bar bg-info" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <p>Active Scan Progress: <span id="activeScanProgress">0%</span></p>
+        <div class="progress">
+          <div id="activeScanProgressBar" class="progress-bar bg-success" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="card shadow-lg mt-4" id="resultsContainer" style="display: none;">
+        <h2 class="text-center mb-4">Scan Results</h2>
+        <table id="resultsTable" class="table table-dark table-hover">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Vulnerability</th>
+              <th>Risk level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Results will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PDF Button -->
+      <button id="downloadPdfBtn" class="btn btn-success mt-3" style="display: none;">Download PDF</button>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+  <!-- Make jsPDF global -->
+  <script>
+    window.jsPDF = window.jspdf.jsPDF;
+  </script>
+
+  <!-- Your custom JavaScript -->
+  <script src="/static/script.js"></script>
+</body>
+</html>

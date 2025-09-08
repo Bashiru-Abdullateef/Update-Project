@@ -1,0 +1,181 @@
+/* General Layout */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: green;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Card Styles */
+.card {
+  background-color: #1f1f1f;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  color: #fff;
+}
+
+.card .btn {
+  padding: 15px;
+  font-size: 1.2rem;
+  background-color: #4CAF50;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.card .btn:hover {
+  background-color: #45a049;
+}
+
+/* Form Inputs */
+.form-control {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+.form-control:focus {
+  background-color: #333;
+  color: #fff;
+  border-color: #4CAF50;
+  box-shadow: none;
+}
+
+/* Progress Bars */
+#progress p {
+  margin: 10px 0 5px;
+  font-size: 1rem;
+  color: #ccc;
+}
+
+.progress {
+  height: 20px;
+  background-color: #333;
+  border-radius: 8px;
+}
+
+.progress-bar.bg-info {
+  background-color: #17a2b8;
+}
+
+.progress-bar.bg-success {
+  background-color: #28a745;
+}
+
+/* Status Text */
+#status {
+  font-size: 1.2rem;
+  color: #ccc;
+}
+
+.text-muted {
+  color: #ccc !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Results Container - White Background for Visibility */
+#resultsContainer {
+  background-color: white;
+  padding: 20px;
+  color: #000;
+  border-radius: 10px;
+}
+
+/* Table Styling for Results */
+#resultsTable {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+#resultsTable th,
+#resultsTable td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+  font-size: 1rem;
+}
+
+/* Force table header to be black text */
+#resultsTable thead th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+  color: #000 !important;
+}
+
+/* Risk-based Row Colors */
+#resultsTable tr.table-danger {
+  background-color: #f8d7da;
+}
+
+#resultsTable tr.table-warning {
+  background-color: #fff3cd;
+}
+
+#resultsTable tr.table-success {
+  background-color: #d4edda;
+}
+
+#resultsTable tr.table-secondary {
+  background-color: #e2e3e5;
+}
+
+/* Risk-based Text Inside Table */
+#resultsTable td small {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+/* Print-Friendly and PDF Export */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+
+  #resultsContainer {
+    background: white !important;
+    color: black !important;
+  }
+
+  #downloadPdfBtn {
+    display: none !important;
+  }
+}
+
+/* Hide elements for PDF if needed via JS */
+.hide-for-pdf {
+  display: none !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  .btn {
+    font-size: 1.1rem;
+  }
+}
